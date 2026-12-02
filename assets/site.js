@@ -15,14 +15,31 @@
       });
     }
 
-    // Automatically inject "← 所有文章" back link at top of article pages
+    // Article page enhancements (matches liziran.com paper layout for all 23 posts)
     var article = document.querySelector('article');
-    if (article && !article.querySelector('.back-link')) {
-      var back = document.createElement('a');
-      back.className = 'back-link';
-      back.href = '/';
-      back.textContent = '← 所有文章';
-      article.insertBefore(back, article.firstChild);
+    if (article) {
+      if (!article.querySelector('.back-link')) {
+        var back = document.createElement('a');
+        back.className = 'back-link';
+        back.href = '/';
+        back.textContent = '← 所有文章';
+        article.insertBefore(back, article.firstChild);
+      }
+
+      // Format ISO date (YYYY-MM-DD) in article header as "YYYY年M月D日"
+      article.querySelectorAll('.meta-row > span:first-child').forEach(function (span) {
+        var m = span.textContent.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (m) {
+          span.textContent = m[1] + '年' + parseInt(m[2], 10) + '月' + parseInt(m[3], 10) + '日';
+        }
+      });
+
+      // Move page footer inside the paper card (liziran.com .paper-footer style)
+      var mainSheet = document.querySelector('.layout > main');
+      var bodyFooter = document.querySelector('body > .site-footer');
+      if (mainSheet && bodyFooter) {
+        mainSheet.appendChild(bodyFooter);
+      }
     }
 
     // Copy buttons for code blocks
@@ -36,26 +53,6 @@
         });
       });
     });
-
-    // Auto-generate TOC for articles
-    var tocNav = document.getElementById('autoToc');
-    if (tocNav) {
-      var headings = document.querySelectorAll('article h2, article h3, article h4');
-      if (headings.length < 2) {
-        var layout = document.querySelector('.layout');
-        if (layout) layout.classList.add('no-toc');
-        if (tocNav.parentElement) tocNav.parentElement.style.display = 'none';
-      } else {
-        headings.forEach(function (h, idx) {
-          if (!h.id) h.id = 'sec-' + idx;
-          var a = document.createElement('a');
-          a.href = '#' + h.id;
-          a.textContent = h.textContent.trim();
-          if (h.tagName === 'H3' || h.tagName === 'H4') a.className = 'toc-sub';
-          tocNav.appendChild(a);
-        });
-      }
-    }
 
     // Search filter for home & archive pages
     var searchInput = document.getElementById('searchInput');
