@@ -15,6 +15,16 @@
       });
     }
 
+    // Automatically inject "← 所有文章" back link at top of article pages
+    var article = document.querySelector('article');
+    if (article && !article.querySelector('.back-link')) {
+      var back = document.createElement('a');
+      back.className = 'back-link';
+      back.href = '/';
+      back.textContent = '← 所有文章';
+      article.insertBefore(back, article.firstChild);
+    }
+
     // Copy buttons for code blocks
     document.querySelectorAll('.copy-btn').forEach(function (el) {
       el.addEventListener('click', function () {
@@ -27,7 +37,7 @@
       });
     });
 
-    // Auto-generate TOC for migrated articles
+    // Auto-generate TOC for articles
     var tocNav = document.getElementById('autoToc');
     if (tocNav) {
       var headings = document.querySelectorAll('article h2, article h3, article h4');

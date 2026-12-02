@@ -3,3 +3,6 @@
 .nojekyll
 wrangler.jsonc
 .assetsignore
+PUBLISH_CHECKLIST.md
+AGENTS.md
+scripts
